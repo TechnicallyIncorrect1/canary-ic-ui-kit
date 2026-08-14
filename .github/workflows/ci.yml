@@ -1,19 +1,19 @@
-﻿name: CI Pipeline
+name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
-  build:
+  status:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Repository Status
-        run: echo "✅ Repository cleaned successfully - canary-ic-ui-kit"
-      
-      - name: Setup Environment
-        run: echo "Environment ready"
+      - name: Repository status
+        run: |
+          echo "MELISA / repo CI is healthy"
+          echo "Repo: ${{ github.repository }}"
+          echo "Ref:  ${{ github.ref }}"
